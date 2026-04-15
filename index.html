@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tabagismo - MVP Completo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo"><h2>Dashboard Tabagismo</h2></div>
+            <nav>
+                <ul role="tablist" style="list-style: none;">
+                    <li><button id="btn-dashboard" class="nav-btn active" onclick="showTab('dashboard')" role="tab" aria-selected="true" aria-controls="dashboard">Dados Acessíveis</button></li>
+                    <li><button id="btn-dados" class="nav-btn" onclick="showTab('dados-brutos')" role="tab" aria-selected="false" aria-controls="dados-brutos">Dados Brutos</button></li>
+                    <li><button id="btn-fontes" class="nav-btn" onclick="showTab('fontes')" role="tab" aria-selected="false" aria-controls="fontes">Explicação e Fontes</button></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content" class="main-content">
+            
+            <section id="dashboard" class="tab-content" role="tabpanel">
+                
+                <div class="dashboard-controls">
+                    <div class="controls-info">
+                        <h2>Visão Geral do Tabagismo</h2>
+                        <p class="subtitle">Análise de Dados e Indicadores Interativos</p>
+                    </div>
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label for="filtro-ano">Período:</label>
+                            <select id="filtro-ano" class="select-custom">
+                                <option value="todos">Todos os Anos</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filtro-segmento">Segmento:</label>
+                            <select id="filtro-segmento" class="select-custom">
+                                <option value="geral">Público Geral</option>
+                                <option value="jovens">Jovens (18-25)</option>
+                                <option value="recaida">Em Recaída</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <header class="top-cards">
+                    <div class="card yellow"><h3>Total Casos</h3><p class="data-value">XXX</p></div>
+                    <div class="card red"><h3>Incidência</h3><p class="data-value">YYY</p></div>
+                    <div class="card brown"><h3>Meta Redução</h3><p class="data-value">ZZZ</p></div>
+                </header>
+
+                <div class="charts-grid">
+                    <article class="chart-container">
+                        <h4>Tendência de Consumo</h4>
+                        <div class="placeholder" role="img" aria-label="Gráfico de linha mostrando a evolução temporal">[Evolução Temporal]</div>
+                    </article>
+                    <article class="chart-container">
+                        <h4>Impactos na Saúde</h4>
+                        <div class="placeholder" role="img" aria-label="Gráfico de barras comparativo">[Distribuição Regional]</div>
+                    </article>
+                    <article class="chart-container">
+                        <h4>Distribuição por Idade</h4>
+                        <div class="placeholder" role="img" aria-label="Gráfico boxplot de distribuição de idade">[Boxplot - Idade]</div>
+                    </article>
+                    <article class="chart-container">
+                        <h4>Frequência de Uso</h4>
+                        <div class="placeholder" role="img" aria-label="Histograma de frequência de consumo">[Histograma]</div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="dados-brutos" class="tab-content" role="tabpanel" hidden>
+                <div class="section-header">
+                    <h2>Dados Brutos</h2>
+                    <button class="btn-back" onclick="showTab('dashboard')">← Voltar</button>
+                </div>
+                
+                <div class="table-grid-yellow" role="table" aria-label="Tabela de dados estruturados">
+                    <div class="row header" role="row">
+                        <span role="columnheader">ID</span><span role="columnheader">Data</span>
+                        <span role="columnheader">Região</span><span role="columnheader">Status</span>
+                    </div>
+                    <div class="row" role="row">
+                        <span role="cell">001</span><span role="cell">2023-10</span>
+                        <span role="cell">Norte</span><span role="cell">Ativo</span>
+                    </div>
+                    <div class="row" role="row">
+                        <span role="cell">002</span><span role="cell">2023-11</span>
+                        <span role="cell">Sul</span><span role="cell">Concluído</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fontes" class="tab-content" role="tabpanel" hidden>
+                <div class="section-header">
+                    <h2>Explicação e Fontes</h2>
+                    <button class="btn-back" onclick="showTab('dashboard')">← Voltar</button>
+                </div>
+
+                <div class="text-block-brown">
+                    <p>Este dashboard foi desenvolvido como parte do MVP para identificar padrões e comportamentos relevantes no consumo de tabaco.</p>
+                    <p>As fontes de dados incluem levantamentos realizados entre Março e Abril, focados na integridade e clareza visual para as diversas personas do sistema.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.hidden = true;
+                section.setAttribute('aria-hidden', 'true');
+            });
+
+            const activeSection = document.getElementById(tabId);
+            activeSection.hidden = false;
+            activeSection.setAttribute('aria-hidden', 'false');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            const btnMap = { 'dashboard': 'btn-dashboard', 'dados-brutos': 'btn-dados', 'fontes': 'btn-fontes' };
+            const activeBtn = document.getElementById(btnMap[tabId]);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-selected', 'true');
+            }
+        }
+    </script>
+</body>
+</html>
